@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- This page shows a full Plex account token: run our own script only, and talk only to Plex. -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://plex.tv; connect-src https://plex.tv; base-uri 'none'; form-action 'none'">
     <title>Plex Token Generator</title>
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <link rel="stylesheet" href="./style.css"/>
     <script src="./script.js"></script>
 </head>
@@ -18,15 +19,12 @@
         <form>
             <label for="product">Product Name</label>
             <input required type="text" name="product" id="product"/>
-            <ion-icon title="The name that will show up in Plex" aria-label="Info"
-                      name="information-circle-outline"></ion-icon>
+            <svg class="icon" role="img" viewBox="0 0 512 512" fill="currentColor"><title>The name that will show up in Plex</title><path d="M248 64C146.39 64 64 146.39 64 248s82.39 184 184 184 184-82.39 184-184S349.61 64 248 64z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M220 220h32v116"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M208 340h88"/><path d="M248 130a26 26 0 1026 26 26 26 0 00-26-26z"/></svg>
             <label for="client-id">Client ID</label>
             <input required type="text" name="client-id" id="client-id"/>
-            <ion-icon title="The UUID that identifies your app" aria-label="Info"
-                      name="information-circle-outline"></ion-icon>
+            <svg class="icon" role="img" viewBox="0 0 512 512" fill="currentColor"><title>The UUID that identifies your app</title><path d="M248 64C146.39 64 64 146.39 64 248s82.39 184 184 184 184-82.39 184-184S349.61 64 248 64z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M220 220h32v116"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M208 340h88"/><path d="M248 130a26 26 0 1026 26 26 26 0 00-26-26z"/></svg>
             <button id="random-id" aria-label="Random Client ID">
-                <ion-icon title="Generate a random client ID (use for single-purpose apps)" aria-label="Info"
-                          name="shuffle-outline"></ion-icon>
+                <svg class="icon" role="img" viewBox="0 0 512 512" fill="currentColor"><title>Generate a random client ID (use for single-purpose apps)</title><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32" d="M400 304l48 48-48 48M400 112l48 48-48 48M64 352h85.19a80 80 0 0066.56-35.62L256 256"/><path d="M64 160h85.19a80 80 0 0166.56 35.62l80.5 120.76A80 80 0 00362.81 352H416M416 160h-53.19a80 80 0 00-66.56 35.62L288 208" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/></svg>
             </button>
             <p>
                 <strong>Note:</strong> The generated token will have the same access permissions as your standard

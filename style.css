@@ -23,8 +23,9 @@ body {
     align-self: center;
 }
 
-ion-icon {
-    font-size: 1.2em;
+.icon {
+    width: 1.2em;
+    height: 1.2em;
 }
 
 header, footer {
